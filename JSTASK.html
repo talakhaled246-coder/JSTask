@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<h1 id="counter">0</h1>
+
+<button id="increaseBtn">+</button>
+<button id="decreaseBtn">-</button>
+<button id="resetBtn">Reset</button>
+
+
+<select id="citySelect"></select>
+
+
+<input type="text" id="noteInput">
+
+<button id="addBtn">
+Add Note
+</button>
+
+<ul id="notesList"></ul>
+
+
+<input
+type="number"
+id="guessInput">
+
+<button id="checkBtn">
+Check
+</button>
+
+<p id="result"></p>
+
+<script>
+console.log("Task1");
+function getEvenNumbers(numbers){
+
+  return numbers.filter(number => number % 2 === 0);
+
+}
+
+console.log(getEvenNumbers([1,2,3,4,5,6]));
+console.log("Task2");
+function reverseText(text){
+
+  return text.split("").reverse().join("");
+
+}
+
+console.log(reverseText("hello"));
+
+console.log("Task3");
+
+function calculateGrade(grades){
+
+  let total = 0;
+
+  grades.forEach(grade => {
+    total += grade;
+  });
+
+  let average = total / grades.length;
+
+  if(average >= 90){
+    return "A";
+  }
+
+  else if(average >= 80){
+    return "B";
+  }
+
+  else if(average >= 70){
+    return "C";
+  }
+
+  else if(average >= 60){
+    return "D";
+  }
+
+  else{
+    return "F";
+  }
+
+}
+
+console.log(calculateGrade([90,80,70]));
+
+console.log("Task4");
+let count = 0;
+
+let counter =
+document.getElementById("counter");
+
+function updateCounter(){
+
+  counter.textContent = count;
+
+  if(count > 0){
+    counter.style.color = "green";
+  }
+
+  else if(count < 0){
+    counter.style.color = "red";
+  }
+
+  else{
+    counter.style.color = "black";
+  }
+
+}
+
+document.getElementById("increaseBtn")
+.addEventListener("click",()=>{
+
+  count++;
+
+  updateCounter();
+
+});
+
+document.getElementById("decreaseBtn")
+.addEventListener("click",()=>{
+
+  count--;
+
+  updateCounter();
+
+});
+
+document.getElementById("resetBtn")
+.addEventListener("click",()=>{
+
+  count = 0;
+
+  updateCounter();
+
+});
+
+console.log("Task5");
+
+let cities = [
+  "Amman",
+  "Irbid",
+  "Aqaba"
+];
+
+let citySelect =
+document.getElementById("citySelect");
+
+cities.forEach(city => {
+
+  let option =
+  document.createElement("option");
+
+  option.textContent = city;
+
+  citySelect.appendChild(option);
+
+});
+console.log("Task6");
+
+let notes =
+JSON.parse(localStorage.getItem("notes"))
+|| [];
+
+let notesList =
+document.getElementById("notesList");
+
+function renderNotes(){
+
+  notesList.innerHTML = "";
+
+  notes.forEach((note,index)=>{
+
+    let li =
+    document.createElement("li");
+
+    li.textContent = note;
+
+    let deleteBtn =
+    document.createElement("button");
+
+    deleteBtn.textContent = "Delete";
+
+    deleteBtn.addEventListener("click",()=>{
+
+      notes.splice(index,1);
+
+      localStorage.setItem(
+        "notes",
+        JSON.stringify(notes)
+      );
+
+      renderNotes();
+
+    });
+
+    li.appendChild(deleteBtn);
+
+    notesList.appendChild(li);
+
+  });
+
+}
+
+document.getElementById("addBtn")
+.addEventListener("click",()=>{
+
+  let note =
+  document.getElementById("noteInput").value;
+
+  notes.push(note);
+
+  localStorage.setItem(
+    "notes",
+    JSON.stringify(notes)
+  );
+
+  renderNotes();
+
+});
+
+renderNotes();
+
+console.log("Task7");
+
+
+let randomNumber =
+Math.floor(Math.random() * 100) + 1;
+
+document.getElementById("checkBtn")
+.addEventListener("click",()=>{
+
+  let guess =
+  Number(
+    document.getElementById("guessInput").value
+  );
+
+  let result =
+  document.getElementById("result");
+
+  if(guess > randomNumber){
+
+    result.textContent =
+    "Too High";
+
+  }
+
+  else if(guess < randomNumber){
+
+    result.textContent =
+    "Too Low";
+
+  }
+
+  else{
+
+    result.textContent =
+    "Correct";
+
+  }
+
+});
+
+
+</script>
+
+</body>
+</html>
